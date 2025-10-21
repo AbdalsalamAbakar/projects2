@@ -1,0 +1,1413 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hope Foundation - Empowering Widows. Supporting Orphans. Building Hope.</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            box-sizing: border-box;
+        }
+        
+        .hero-bg {
+            background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), 
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><rect fill="%23f0f9ff" width="1200" height="600"/><circle fill="%23dbeafe" cx="200" cy="150" r="80"/><circle fill="%23bfdbfe" cx="800" cy="200" r="60"/><circle fill="%2393c5fd" cx="1000" cy="400" r="100"/><path fill="%2360a5fa" d="M0,400 Q300,350 600,400 T1200,400 L1200,600 L0,600 Z"/></svg>');
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .section-hidden {
+            display: none;
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.5s ease-in;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .card-hover {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+        
+        .progress-bar {
+            transition: width 1s ease-in-out;
+        }
+        
+        .donation-amount {
+            transition: all 0.3s ease;
+        }
+        
+        .donation-amount.selected {
+            background-color: #3b82f6;
+            color: white;
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body class="h-full bg-gray-50 font-sans">
+    <!-- Skip Navigation Link -->
+    <a href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 bg-blue-600 text-white px-4 py-2 rounded-md z-50">Skip to main content</a>
+
+    <!-- Navigation -->
+    <nav class="bg-white shadow-lg fixed top-0 left-0 right-0 z-40" role="navigation" aria-label="Main navigation">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <div class="flex items-center">
+                        <div class="text-3xl mr-3">🤲</div>
+                        <h1 class="text-2xl font-bold text-blue-600">Hope Foundation</h1>
+                    </div>
+                </div>
+                <div class="hidden md:flex items-center space-x-8">
+                    <button onclick="showSection('home')" class="text-gray-700 hover:text-blue-600 px-3 py-2 rounded-md text-sm font-medium transition-colors">Home</button>
+                    <button onclick="showSection('about')" class="text-gray-700 hover:text-blue-600 px-3 py-2 rounded-md text-sm font-medium transition-colors">About Us</button>
+                    <button onclick="showSection('programs')" class="text-gray-700 hover:text-blue-600 px-3 py-2 rounded-md text-sm font-medium transition-colors">Programs</button>
+                    <button onclick="showSection('get-involved')" class="text-gray-700 hover:text-blue-600 px-3 py-2 rounded-md text-sm font-medium transition-colors">Get Involved</button>
+                    <button onclick="showSection('stories')" class="text-gray-700 hover:text-blue-600 px-3 py-2 rounded-md text-sm font-medium transition-colors">Stories</button>
+                    <button onclick="showSection('contact')" class="text-gray-700 hover:text-blue-600 px-3 py-2 rounded-md text-sm font-medium transition-colors">Contact</button>
+                    <button onclick="showSection('donate')" class="bg-orange-500 text-white px-6 py-2 rounded-full hover:bg-orange-600 transition-colors font-semibold">Donate Now</button>
+                </div>
+                <div class="md:hidden">
+                    <button onclick="toggleMobileMenu()" class="text-gray-700 hover:text-blue-600" aria-label="Toggle mobile menu">
+                        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="md:hidden section-hidden bg-white border-t">
+            <div class="px-2 pt-2 pb-3 space-y-1">
+                <button onclick="showSection('home')" class="block px-3 py-2 text-gray-700 hover:text-blue-600 w-full text-left">Home</button>
+                <button onclick="showSection('about')" class="block px-3 py-2 text-gray-700 hover:text-blue-600 w-full text-left">About Us</button>
+                <button onclick="showSection('programs')" class="block px-3 py-2 text-gray-700 hover:text-blue-600 w-full text-left">Programs</button>
+                <button onclick="showSection('get-involved')" class="block px-3 py-2 text-gray-700 hover:text-blue-600 w-full text-left">Get Involved</button>
+                <button onclick="showSection('stories')" class="block px-3 py-2 text-gray-700 hover:text-blue-600 w-full text-left">Stories</button>
+                <button onclick="showSection('contact')" class="block px-3 py-2 text-gray-700 hover:text-blue-600 w-full text-left">Contact</button>
+                <button onclick="showSection('donate')" class="block px-3 py-2 bg-orange-500 text-white rounded-md mx-3 mt-2 text-center">Donate Now</button>
+            </div>
+        </div>
+    </nav>
+
+    <main id="main-content" class="min-h-full pt-16">
+        <!-- Home Section -->
+        <section id="home-section" class="section">
+            <!-- Hero Section -->
+            <div class="hero-bg text-white py-24">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                    <h2 class="text-4xl md:text-6xl font-bold mb-6">Empowering Widows.<br>Supporting Orphans.<br>Building Hope.</h2>
+                    <p class="text-xl md:text-2xl mb-8 max-w-3xl mx-auto">Together, we can transform lives and create lasting change in communities where hope is needed most.</p>
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                        <button onclick="showSection('donate')" class="bg-orange-500 text-white px-8 py-4 rounded-full text-lg font-semibold hover:bg-orange-600 transition-colors">Donate Now</button>
+                        <button onclick="showSection('get-involved')" class="border-2 border-white text-white px-8 py-4 rounded-full text-lg font-semibold hover:bg-white hover:text-gray-900 transition-colors">Get Involved</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- About Preview -->
+            <div class="py-16 bg-white">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                        <div>
+                            <h3 class="text-3xl font-bold mb-6 text-gray-900">Our Mission</h3>
+                            <p class="text-lg text-gray-700 mb-6">Hope Foundation is dedicated to empowering widows and supporting orphaned children by providing essential resources, education, and opportunities for sustainable growth. We believe every person deserves dignity, hope, and the chance to build a better future.</p>
+                            <p class="text-gray-600 mb-6">Since our founding, we've supported over 1,200 families across multiple communities, providing everything from educational scholarships to vocational training and emergency assistance.</p>
+                            <button onclick="showSection('about')" class="bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700 transition-colors">Learn More About Us</button>
+                        </div>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="bg-blue-50 p-6 rounded-lg text-center">
+                                <div class="text-3xl font-bold text-blue-600 mb-2">1,200+</div>
+                                <div class="text-gray-700">Families Supported</div>
+                            </div>
+                            <div class="bg-green-50 p-6 rounded-lg text-center">
+                                <div class="text-3xl font-bold text-green-600 mb-2">850+</div>
+                                <div class="text-gray-700">Children in School</div>
+                            </div>
+                            <div class="bg-purple-50 p-6 rounded-lg text-center">
+                                <div class="text-3xl font-bold text-purple-600 mb-2">400+</div>
+                                <div class="text-gray-700">Widows Empowered</div>
+                            </div>
+                            <div class="bg-orange-50 p-6 rounded-lg text-center">
+                                <div class="text-3xl font-bold text-orange-600 mb-2">15</div>
+                                <div class="text-gray-700">Communities Served</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Programs Snapshot -->
+            <div class="py-16 bg-gray-50">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <h3 class="text-3xl font-bold text-center mb-12 text-gray-900">Our Key Programs</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                        <div class="bg-white p-6 rounded-lg shadow-md card-hover text-center">
+                            <div class="text-4xl mb-4">📚</div>
+                            <h4 class="text-xl font-semibold mb-3">Education Support</h4>
+                            <p class="text-gray-600 mb-4">School fees, supplies, and scholarships for orphaned children</p>
+                            <button onclick="showSection('programs')" class="text-blue-600 hover:text-blue-800 font-medium">Learn More</button>
+                        </div>
+                        <div class="bg-white p-6 rounded-lg shadow-md card-hover text-center">
+                            <div class="text-4xl mb-4">💪</div>
+                            <h4 class="text-xl font-semibold mb-3">Widows Empowerment</h4>
+                            <p class="text-gray-600 mb-4">Skills training and small business grants for sustainable income</p>
+                            <button onclick="showSection('programs')" class="text-blue-600 hover:text-blue-800 font-medium">Learn More</button>
+                        </div>
+                        <div class="bg-white p-6 rounded-lg shadow-md card-hover text-center">
+                            <div class="text-4xl mb-4">🏥</div>
+                            <h4 class="text-xl font-semibold mb-3">Health & Nutrition</h4>
+                            <p class="text-gray-600 mb-4">Medical aid, food packages, and nutrition programs</p>
+                            <button onclick="showSection('programs')" class="text-blue-600 hover:text-blue-800 font-medium">Learn More</button>
+                        </div>
+                        <div class="bg-white p-6 rounded-lg shadow-md card-hover text-center">
+                            <div class="text-4xl mb-4">❤️</div>
+                            <h4 class="text-xl font-semibold mb-3">Counseling Support</h4>
+                            <p class="text-gray-600 mb-4">Emotional support and grief counseling services</p>
+                            <button onclick="showSection('programs')" class="text-blue-600 hover:text-blue-800 font-medium">Learn More</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Success Stories -->
+            <div class="py-16 bg-white">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <h3 class="text-3xl font-bold text-center mb-12 text-gray-900">Stories of Hope</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                        <div class="bg-gray-50 p-6 rounded-lg">
+                            <div class="w-20 h-20 bg-gradient-to-br from-pink-400 to-purple-500 rounded-full mx-auto mb-4 flex items-center justify-center text-white text-2xl">👩</div>
+                            <h4 class="text-xl font-semibold mb-3 text-center">Sarah's New Beginning</h4>
+                            <p class="text-gray-600 mb-4">"After losing my husband, I didn't know how to support my three children. Hope Foundation's vocational training program taught me tailoring skills. Now I run my own shop and my children are back in school."</p>
+                            <div class="text-sm text-blue-600 font-medium text-center">- Sarah M., Widow & Entrepreneur</div>
+                        </div>
+                        <div class="bg-gray-50 p-6 rounded-lg">
+                            <div class="w-20 h-20 bg-gradient-to-br from-blue-400 to-indigo-500 rounded-full mx-auto mb-4 flex items-center justify-center text-white text-2xl">👦</div>
+                            <h4 class="text-xl font-semibold mb-3 text-center">Michael's Education Journey</h4>
+                            <p class="text-gray-600 mb-4">"I thought I'd never go to school after my parents passed away. Thanks to Hope Foundation's scholarship program, I'm now in my final year of high school and dream of becoming a doctor."</p>
+                            <div class="text-sm text-blue-600 font-medium text-center">- Michael K., Scholarship Recipient</div>
+                        </div>
+                        <div class="bg-gray-50 p-6 rounded-lg">
+                            <div class="w-20 h-20 bg-gradient-to-br from-green-400 to-teal-500 rounded-full mx-auto mb-4 flex items-center justify-center text-white text-2xl">👵</div>
+                            <h4 class="text-xl font-semibold mb-3 text-center">Grace's Community Impact</h4>
+                            <p class="text-gray-600 mb-4">"Through the support group, I found strength and purpose again. Now I help other widows navigate their challenges and we've formed a cooperative that supports 20 families."</p>
+                            <div class="text-sm text-blue-600 font-medium text-center">- Grace L., Community Leader</div>
+                        </div>
+                    </div>
+                    <div class="text-center mt-8">
+                        <button onclick="showSection('stories')" class="bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700 transition-colors">Read More Stories</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Donate Call-to-Action -->
+            <div class="py-16 bg-gradient-to-r from-orange-500 to-red-500 text-white">
+                <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                    <h3 class="text-3xl font-bold mb-6">Your Support Changes Lives</h3>
+                    <p class="text-xl mb-8">Every donation, no matter the size, makes a real difference in the lives of widows and orphans. Join us in building hope and creating lasting change.</p>
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                        <button onclick="showSection('donate')" class="bg-white text-orange-600 px-8 py-4 rounded-full text-lg font-semibold hover:bg-gray-100 transition-colors">Make a Donation</button>
+                        <button onclick="showSection('get-involved')" class="border-2 border-white text-white px-8 py-4 rounded-full text-lg font-semibold hover:bg-white hover:text-orange-600 transition-colors">Become a Volunteer</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Us Section -->
+        <section id="about-section" class="section section-hidden">
+            <div class="py-16 bg-white">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <h2 class="text-4xl font-bold text-center mb-12 text-gray-900">About Hope Foundation</h2>
+                    
+                    <!-- Mission & Vision -->
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 mb-16">
+                        <div>
+                            <h3 class="text-2xl font-bold mb-6 text-blue-600">Our Mission</h3>
+                            <p class="text-lg text-gray-700 mb-6">To empower widows and support orphaned children by providing comprehensive assistance that addresses their immediate needs while building long-term sustainability and hope for the future.</p>
+                            <p class="text-gray-600">We believe that with the right support, every widow can become self-sufficient and every orphaned child can achieve their dreams through education and care.</p>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-bold mb-6 text-blue-600">Our Vision</h3>
+                            <p class="text-lg text-gray-700 mb-6">A world where no widow struggles alone and no orphaned child is denied the opportunity to learn, grow, and thrive in a supportive community environment.</p>
+                            <p class="text-gray-600">We envision communities where vulnerability is met with compassion, and where sustainable support systems ensure lasting positive change.</p>
+                        </div>
+                    </div>
+
+                    <!-- History -->
+                    <div class="bg-gray-50 p-8 rounded-lg mb-16">
+                        <h3 class="text-2xl font-bold mb-6 text-gray-900">Our Story</h3>
+                        <p class="text-lg text-gray-700 mb-4">Hope Foundation was established in 2020 by a group of community leaders who witnessed firsthand the struggles faced by widows and orphaned children in their communities. What started as a small local initiative has grown into a comprehensive support network serving 15 communities.</p>
+                        <p class="text-gray-600 mb-4">Our founders, having experienced loss themselves, understood the unique challenges that come with sudden life changes. They recognized that sustainable support goes beyond immediate relief – it requires empowerment, education, and community building.</p>
+                        <p class="text-gray-600">Today, we continue to expand our reach while maintaining our core values of dignity, empowerment, and hope.</p>
+                    </div>
+
+                    <!-- Leadership Team -->
+                    <div class="mb-16">
+                        <h3 class="text-3xl font-bold text-center mb-12 text-gray-900">Our Leadership Team</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                            <div class="text-center">
+                                <div class="w-32 h-32 bg-gradient-to-br from-blue-400 to-indigo-500 rounded-full mx-auto mb-4 flex items-center justify-center text-white text-4xl">👨‍💼</div>
+                                <h4 class="text-xl font-semibold mb-2">David Ochieng</h4>
+                                <p class="text-blue-600 mb-2">Executive Director</p>
+                                <p class="text-gray-600 text-sm">15+ years in community development and social work</p>
+                            </div>
+                            <div class="text-center">
+                                <div class="w-32 h-32 bg-gradient-to-br from-purple-400 to-pink-500 rounded-full mx-auto mb-4 flex items-center justify-center text-white text-4xl">👩‍⚕️</div>
+                                <h4 class="text-xl font-semibold mb-2">Dr. Mary Wanjiku</h4>
+                                <p class="text-blue-600 mb-2">Programs Director</p>
+                                <p class="text-gray-600 text-sm">Specialist in child welfare and women's empowerment</p>
+                            </div>
+                            <div class="text-center">
+                                <div class="w-32 h-32 bg-gradient-to-br from-green-400 to-teal-500 rounded-full mx-auto mb-4 flex items-center justify-center text-white text-4xl">👨‍💻</div>
+                                <h4 class="text-xl font-semibold mb-2">James Mwangi</h4>
+                                <p class="text-blue-600 mb-2">Operations Manager</p>
+                                <p class="text-gray-600 text-sm">Expert in nonprofit operations and community outreach</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Partnerships -->
+                    <div class="mb-16">
+                        <h3 class="text-3xl font-bold text-center mb-12 text-gray-900">Our Partners</h3>
+                        <div class="grid grid-cols-2 md:grid-cols-4 gap-8 items-center">
+                            <div class="text-center p-4 bg-gray-50 rounded-lg">
+                                <div class="text-3xl mb-2">🏫</div>
+                                <p class="text-sm font-medium">Local Schools Network</p>
+                            </div>
+                            <div class="text-center p-4 bg-gray-50 rounded-lg">
+                                <div class="text-3xl mb-2">🏥</div>
+                                <p class="text-sm font-medium">Community Health Centers</p>
+                            </div>
+                            <div class="text-center p-4 bg-gray-50 rounded-lg">
+                                <div class="text-3xl mb-2">🏢</div>
+                                <p class="text-sm font-medium">Microfinance Institutions</p>
+                            </div>
+                            <div class="text-center p-4 bg-gray-50 rounded-lg">
+                                <div class="text-3xl mb-2">🤝</div>
+                                <p class="text-sm font-medium">International NGOs</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Impact Summary -->
+                    <div class="bg-blue-50 p-8 rounded-lg">
+                        <h3 class="text-2xl font-bold mb-6 text-blue-800 text-center">Our Impact Since 2020</h3>
+                        <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                            <div class="text-center">
+                                <div class="text-3xl font-bold text-blue-600 mb-2">1,200+</div>
+                                <div class="text-blue-700">Families Supported</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-3xl font-bold text-blue-600 mb-2">850+</div>
+                                <div class="text-blue-700">Children Educated</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-3xl font-bold text-blue-600 mb-2">400+</div>
+                                <div class="text-blue-700">Widows Empowered</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-3xl font-bold text-blue-600 mb-2">15</div>
+                                <div class="text-blue-700">Communities Served</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Programs Section -->
+        <section id="programs-section" class="section section-hidden">
+            <div class="py-16 bg-gray-50">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <h2 class="text-4xl font-bold text-center mb-12 text-gray-900">Our Programs & Services</h2>
+                    
+                    <div class="space-y-16">
+                        <!-- Education Support -->
+                        <div class="bg-white p-8 rounded-lg shadow-md">
+                            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+                                <div>
+                                    <div class="flex items-center mb-6">
+                                        <div class="text-4xl mr-4">📚</div>
+                                        <h3 class="text-2xl font-bold text-gray-900">Education Support</h3>
+                                    </div>
+                                    <p class="text-lg text-gray-700 mb-6">We believe education is the key to breaking the cycle of poverty. Our education program ensures orphaned children have access to quality schooling and the resources they need to succeed.</p>
+                                    <ul class="space-y-3 text-gray-700">
+                                        <li class="flex items-start">
+                                            <span class="text-blue-500 mr-2">•</span>
+                                            School fees and tuition assistance
+                                        </li>
+                                        <li class="flex items-start">
+                                            <span class="text-blue-500 mr-2">•</span>
+                                            School supplies and uniforms
+                                        </li>
+                                        <li class="flex items-start">
+                                            <span class="text-blue-500 mr-2">•</span>
+                                            Scholarship programs for higher education
+                                        </li>
+                                        <li class="flex items-start">
+                                            <span class="text-blue-500 mr-2">•</span>
+                                            Tutoring and academic support
+                                        </li>
+                                    </ul>
+                                </div>
+                                <div class="bg-blue-50 p-6 rounded-lg">
+                                    <h4 class="text-lg font-semibold mb-4 text-blue-800">Program Impact</h4>
+                                    <div class="space-y-4">
+                                        <div>
+                                            <div class="flex justify-between mb-2">
+                                                <span class="text-sm text-blue-700">Children Currently in School</span>
+                                                <span class="text-sm font-medium text-blue-800">850</span>
+                                            </div>
+                                            <div class="w-full bg-blue-200 rounded-full h-2">
+                                                <div class="bg-blue-600 h-2 rounded-full progress-bar" style="width: 85%"></div>
+                                            </div>
+                                        </div>
+                                        <div>
+                                            <div class="flex justify-between mb-2">
+                                                <span class="text-sm text-blue-700">Graduation Rate</span>
+                                                <span class="text-sm font-medium text-blue-800">92%</span>
+                                            </div>
+                                            <div class="w-full bg-blue-200 rounded-full h-2">
+                                                <div class="bg-blue-600 h-2 rounded-full progress-bar" style="width: 92%"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Widows Empowerment -->
+                        <div class="bg-white p-8 rounded-lg shadow-md">
+                            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+                                <div class="order-2 lg:order-1 bg-purple-50 p-6 rounded-lg">
+                                    <h4 class="text-lg font-semibold mb-4 text-purple-800">Success Metrics</h4>
+                                    <div class="space-y-4">
+                                        <div class="text-center p-4 bg-white rounded-lg">
+                                            <div class="text-2xl font-bold text-purple-600">400+</div>
+                                            <div class="text-sm text-purple-700">Widows Trained</div>
+                                        </div>
+                                        <div class="text-center p-4 bg-white rounded-lg">
+                                            <div class="text-2xl font-bold text-purple-600">78%</div>
+                                            <div class="text-sm text-purple-700">Started Businesses</div>
+                                        </div>
+                                        <div class="text-center p-4 bg-white rounded-lg">
+                                            <div class="text-2xl font-bold text-purple-600">$250</div>
+                                            <div class="text-sm text-purple-700">Average Monthly Income</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="order-1 lg:order-2">
+                                    <div class="flex items-center mb-6">
+                                        <div class="text-4xl mr-4">💪</div>
+                                        <h3 class="text-2xl font-bold text-gray-900">Widows Empowerment</h3>
+                                    </div>
+                                    <p class="text-lg text-gray-700 mb-6">Our empowerment program helps widows develop skills and start businesses to achieve financial independence and support their families with dignity.</p>
+                                    <ul class="space-y-3 text-gray-700">
+                                        <li class="flex items-start">
+                                            <span class="text-purple-500 mr-2">•</span>
+                                            Vocational skills training (tailoring, cooking, crafts)
+                                        </li>
+                                        <li class="flex items-start">
+                                            <span class="text-purple-500 mr-2">•</span>
+                                            Small business grants and microloans
+                                        </li>
+                                        <li class="flex items-start">
+                                            <span class="text-purple-500 mr-2">•</span>
+                                            Business mentorship and coaching
+                                        </li>
+                                        <li class="flex items-start">
+                                            <span class="text-purple-500 mr-2">•</span>
+                                            Savings groups and financial literacy
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Health & Nutrition -->
+                        <div class="bg-white p-8 rounded-lg shadow-md">
+                            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+                                <div>
+                                    <div class="flex items-center mb-6">
+                                        <div class="text-4xl mr-4">🏥</div>
+                                        <h3 class="text-2xl font-bold text-gray-900">Health & Nutrition</h3>
+                                    </div>
+                                    <p class="text-lg text-gray-700 mb-6">We ensure that widows and orphans have access to essential healthcare and nutrition support to maintain their health and wellbeing.</p>
+                                    <ul class="space-y-3 text-gray-700">
+                                        <li class="flex items-start">
+                                            <span class="text-green-500 mr-2">•</span>
+                                            Medical care and health insurance support
+                                        </li>
+                                        <li class="flex items-start">
+                                            <span class="text-green-500 mr-2">•</span>
+                                            Monthly food packages for families in need
+                                        </li>
+                                        <li class="flex items-start">
+                                            <span class="text-green-500 mr-2">•</span>
+                                            Nutrition education and cooking classes
+                                        </li>
+                                        <li class="flex items-start">
+                                            <span class="text-green-500 mr-2">•</span>
+                                            Health screenings and preventive care
+                                        </li>
+                                    </ul>
+                                </div>
+                                <div class="bg-green-50 p-6 rounded-lg">
+                                    <h4 class="text-lg font-semibold mb-4 text-green-800">Monthly Support</h4>
+                                    <div class="grid grid-cols-2 gap-4">
+                                        <div class="text-center p-4 bg-white rounded-lg">
+                                            <div class="text-2xl font-bold text-green-600">300</div>
+                                            <div class="text-sm text-green-700">Food Packages</div>
+                                        </div>
+                                        <div class="text-center p-4 bg-white rounded-lg">
+                                            <div class="text-2xl font-bold text-green-600">150</div>
+                                            <div class="text-sm text-green-700">Medical Visits</div>
+                                        </div>
+                                        <div class="text-center p-4 bg-white rounded-lg">
+                                            <div class="text-2xl font-bold text-green-600">200</div>
+                                            <div class="text-sm text-green-700">Health Screenings</div>
+                                        </div>
+                                        <div class="text-center p-4 bg-white rounded-lg">
+                                            <div class="text-2xl font-bold text-green-600">95%</div>
+                                            <div class="text-sm text-green-700">Satisfaction Rate</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Counseling & Emotional Support -->
+                        <div class="bg-white p-8 rounded-lg shadow-md">
+                            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+                                <div class="order-2 lg:order-1 bg-red-50 p-6 rounded-lg">
+                                    <h4 class="text-lg font-semibold mb-4 text-red-800">Support Services</h4>
+                                    <div class="space-y-3">
+                                        <div class="flex items-center p-3 bg-white rounded-lg">
+                                            <div class="text-2xl mr-3">👥</div>
+                                            <div>
+                                                <div class="font-medium text-red-700">Support Groups</div>
+                                                <div class="text-sm text-red-600">Weekly meetings in 8 locations</div>
+                                            </div>
+                                        </div>
+                                        <div class="flex items-center p-3 bg-white rounded-lg">
+                                            <div class="text-2xl mr-3">🗣️</div>
+                                            <div>
+                                                <div class="font-medium text-red-700">Individual Counseling</div>
+                                                <div class="text-sm text-red-600">Professional therapists available</div>
+                                            </div>
+                                        </div>
+                                        <div class="flex items-center p-3 bg-white rounded-lg">
+                                            <div class="text-2xl mr-3">📞</div>
+                                            <div>
+                                                <div class="font-medium text-red-700">Crisis Hotline</div>
+                                                <div class="text-sm text-red-600">24/7 emotional support</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="order-1 lg:order-2">
+                                    <div class="flex items-center mb-6">
+                                        <div class="text-4xl mr-4">❤️</div>
+                                        <h3 class="text-2xl font-bold text-gray-900">Counseling & Emotional Support</h3>
+                                    </div>
+                                    <p class="text-lg text-gray-700 mb-6">Losing a spouse or parent is traumatic. We provide comprehensive emotional support to help widows and orphans process grief and build resilience.</p>
+                                    <ul class="space-y-3 text-gray-700">
+                                        <li class="flex items-start">
+                                            <span class="text-red-500 mr-2">•</span>
+                                            Individual grief counseling sessions
+                                        </li>
+                                        <li class="flex items-start">
+                                            <span class="text-red-500 mr-2">•</span>
+                                            Support groups for widows and children
+                                        </li>
+                                        <li class="flex items-start">
+                                            <span class="text-red-500 mr-2">•</span>
+                                            Trauma-informed care and therapy
+                                        </li>
+                                        <li class="flex items-start">
+                                            <span class="text-red-500 mr-2">•</span>
+                                            Peer mentorship programs
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Volunteer Involvement -->
+                        <div class="bg-gradient-to-r from-blue-500 to-purple-600 text-white p-8 rounded-lg">
+                            <div class="text-center">
+                                <h3 class="text-2xl font-bold mb-6">Join Our Volunteer Team</h3>
+                                <p class="text-xl mb-8">Be part of the change you want to see. Our volunteers are the heart of our programs.</p>
+                                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                                    <div class="bg-white bg-opacity-20 p-4 rounded-lg">
+                                        <div class="text-3xl mb-2">👨‍🏫</div>
+                                        <h4 class="font-semibold mb-2">Tutoring & Mentoring</h4>
+                                        <p class="text-sm">Help children with homework and life skills</p>
+                                    </div>
+                                    <div class="bg-white bg-opacity-20 p-4 rounded-lg">
+                                        <div class="text-3xl mb-2">🛠️</div>
+                                        <h4 class="font-semibold mb-2">Skills Training</h4>
+                                        <p class="text-sm">Teach vocational skills to widows</p>
+                                    </div>
+                                    <div class="bg-white bg-opacity-20 p-4 rounded-lg">
+                                        <div class="text-3xl mb-2">📋</div>
+                                        <h4 class="font-semibold mb-2">Administrative Support</h4>
+                                        <p class="text-sm">Help with office work and events</p>
+                                    </div>
+                                </div>
+                                <button onclick="showSection('get-involved')" class="bg-white text-blue-600 px-8 py-3 rounded-full font-semibold hover:bg-gray-100 transition-colors">Become a Volunteer</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Get Involved Section -->
+        <section id="get-involved-section" class="section section-hidden">
+            <div class="py-16 bg-white">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <h2 class="text-4xl font-bold text-center mb-12 text-gray-900">Get Involved & Make a Difference</h2>
+                    
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                        <!-- Volunteer Form -->
+                        <div class="bg-gray-50 p-8 rounded-lg">
+                            <h3 class="text-2xl font-bold mb-6 text-gray-900">Volunteer With Us</h3>
+                            <form onsubmit="submitVolunteerForm(event)" class="space-y-6">
+                                <div>
+                                    <label for="volunteer-name" class="block text-sm font-medium text-gray-700 mb-2">Full Name</label>
+                                    <input type="text" id="volunteer-name" name="name" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                                </div>
+                                <div>
+                                    <label for="volunteer-email" class="block text-sm font-medium text-gray-700 mb-2">Email Address</label>
+                                    <input type="email" id="volunteer-email" name="email" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                                </div>
+                                <div>
+                                    <label for="volunteer-phone" class="block text-sm font-medium text-gray-700 mb-2">Phone Number</label>
+                                    <input type="tel" id="volunteer-phone" name="phone" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                                </div>
+                                <div>
+                                    <label for="volunteer-interest" class="block text-sm font-medium text-gray-700 mb-2">Area of Interest</label>
+                                    <select id="volunteer-interest" name="interest" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                                        <option value="">Select an area</option>
+                                        <option value="tutoring">Tutoring & Mentoring</option>
+                                        <option value="skills-training">Skills Training</option>
+                                        <option value="counseling">Counseling Support</option>
+                                        <option value="admin">Administrative Support</option>
+                                        <option value="fundraising">Fundraising & Events</option>
+                                        <option value="other">Other</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label for="volunteer-availability" class="block text-sm font-medium text-gray-700 mb-2">Availability</label>
+                                    <textarea id="volunteer-availability" name="availability" rows="3" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500" placeholder="Please describe your availability (days, times, frequency)"></textarea>
+                                </div>
+                                <button type="submit" class="w-full bg-blue-600 text-white py-3 rounded-lg hover:bg-blue-700 transition-colors font-semibold">Submit Volunteer Application</button>
+                            </form>
+                        </div>
+
+                        <!-- Other Ways to Get Involved -->
+                        <div class="space-y-8">
+                            <!-- Sponsor a Child/Family -->
+                            <div class="bg-blue-50 p-6 rounded-lg">
+                                <div class="flex items-center mb-4">
+                                    <div class="text-3xl mr-4">👨‍👩‍👧‍👦</div>
+                                    <h3 class="text-xl font-bold text-blue-800">Sponsor a Child or Family</h3>
+                                </div>
+                                <p class="text-blue-700 mb-4">Make a direct impact by sponsoring a child's education or supporting a widow's empowerment journey.</p>
+                                <div class="space-y-3 mb-4">
+                                    <div class="flex justify-between items-center">
+                                        <span class="text-blue-700">Child Education Sponsorship</span>
+                                        <span class="font-semibold text-blue-800">$30/month</span>
+                                    </div>
+                                    <div class="flex justify-between items-center">
+                                        <span class="text-blue-700">Family Support Package</span>
+                                        <span class="font-semibold text-blue-800">$50/month</span>
+                                    </div>
+                                    <div class="flex justify-between items-center">
+                                        <span class="text-blue-700">Widow Empowerment Program</span>
+                                        <span class="font-semibold text-blue-800">$75/month</span>
+                                    </div>
+                                </div>
+                                <button onclick="showSponsorshipForm()" class="bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700 transition-colors">Start Sponsoring</button>
+                            </div>
+
+                            <!-- Partnership Opportunities -->
+                            <div class="bg-green-50 p-6 rounded-lg">
+                                <div class="flex items-center mb-4">
+                                    <div class="text-3xl mr-4">🤝</div>
+                                    <h3 class="text-xl font-bold text-green-800">Partnership Opportunities</h3>
+                                </div>
+                                <p class="text-green-700 mb-4">Join us as a corporate partner, church, or community organization to amplify our impact.</p>
+                                <ul class="space-y-2 text-green-700 mb-4">
+                                    <li class="flex items-start">
+                                        <span class="text-green-500 mr-2">•</span>
+                                        Corporate sponsorship programs
+                                    </li>
+                                    <li class="flex items-start">
+                                        <span class="text-green-500 mr-2">•</span>
+                                        Church and faith-based partnerships
+                                    </li>
+                                    <li class="flex items-start">
+                                        <span class="text-green-500 mr-2">•</span>
+                                        School and university collaborations
+                                    </li>
+                                    <li class="flex items-start">
+                                        <span class="text-green-500 mr-2">•</span>
+                                        Community group initiatives
+                                    </li>
+                                </ul>
+                                <button onclick="showPartnershipForm()" class="bg-green-600 text-white px-6 py-3 rounded-lg hover:bg-green-700 transition-colors">Explore Partnership</button>
+                            </div>
+
+                            <!-- Events & Community Drives -->
+                            <div class="bg-purple-50 p-6 rounded-lg">
+                                <div class="flex items-center mb-4">
+                                    <div class="text-3xl mr-4">🎉</div>
+                                    <h3 class="text-xl font-bold text-purple-800">Upcoming Events</h3>
+                                </div>
+                                <div class="space-y-3 mb-4">
+                                    <div class="bg-white p-3 rounded border-l-4 border-purple-500">
+                                        <h4 class="font-semibold text-purple-800">Annual Fundraising Gala</h4>
+                                        <p class="text-sm text-purple-600">March 15, 2024 • Community Center</p>
+                                    </div>
+                                    <div class="bg-white p-3 rounded border-l-4 border-purple-500">
+                                        <h4 class="font-semibold text-purple-800">Back-to-School Drive</h4>
+                                        <p class="text-sm text-purple-600">January 20-30, 2024 • Multiple Locations</p>
+                                    </div>
+                                    <div class="bg-white p-3 rounded border-l-4 border-purple-500">
+                                        <h4 class="font-semibold text-purple-800">Skills Training Workshop</h4>
+                                        <p class="text-sm text-purple-600">February 10, 2024 • Training Center</p>
+                                    </div>
+                                </div>
+                                <button onclick="showEventDetails()" class="bg-purple-600 text-white px-6 py-3 rounded-lg hover:bg-purple-700 transition-colors">View All Events</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- FAQ Section -->
+                    <div class="mt-16 bg-gray-50 p-8 rounded-lg">
+                        <h3 class="text-2xl font-bold mb-8 text-center text-gray-900">Frequently Asked Questions</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                            <div>
+                                <h4 class="text-lg font-semibold mb-3 text-gray-800">How are donations used?</h4>
+                                <p class="text-gray-600 mb-4">85% of donations go directly to programs, 10% to administration, and 5% to fundraising. We provide detailed annual reports showing exactly how funds are allocated.</p>
+                                
+                                <h4 class="text-lg font-semibold mb-3 text-gray-800">Can I visit the communities you serve?</h4>
+                                <p class="text-gray-600 mb-4">Yes! We organize quarterly visits for donors and volunteers to see our programs in action. Contact us to join the next visit.</p>
+                            </div>
+                            <div>
+                                <h4 class="text-lg font-semibold mb-3 text-gray-800">What volunteer training is provided?</h4>
+                                <p class="text-gray-600 mb-4">All volunteers receive orientation training specific to their role, ongoing support, and access to additional skill-building workshops.</p>
+                                
+                                <h4 class="text-lg font-semibold mb-3 text-gray-800">How do you select beneficiaries?</h4>
+                                <p class="text-gray-600">We work with local community leaders and conduct home visits to identify families most in need. Priority is given to those with the greatest financial hardship and children at risk of dropping out of school.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Donate Section -->
+        <section id="donate-section" class="section section-hidden">
+            <div class="py-16 bg-white">
+                <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <h2 class="text-4xl font-bold text-center mb-12 text-gray-900">Make a Donation</h2>
+                    
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                        <!-- Donation Form -->
+                        <div class="bg-gray-50 p-8 rounded-lg">
+                            <h3 class="text-2xl font-bold mb-6 text-gray-900">Choose Your Donation Amount</h3>
+                            
+                            <!-- Preset Amounts -->
+                            <div class="grid grid-cols-2 gap-4 mb-6">
+                                <button onclick="selectDonationAmount(25)" class="donation-amount bg-white border-2 border-gray-300 p-4 rounded-lg text-center hover:border-blue-500 transition-all">
+                                    <div class="text-2xl font-bold text-blue-600">$25</div>
+                                    <div class="text-sm text-gray-600">School supplies for 1 child</div>
+                                </button>
+                                <button onclick="selectDonationAmount(50)" class="donation-amount bg-white border-2 border-gray-300 p-4 rounded-lg text-center hover:border-blue-500 transition-all">
+                                    <div class="text-2xl font-bold text-blue-600">$50</div>
+                                    <div class="text-sm text-gray-600">Monthly food package</div>
+                                </button>
+                                <button onclick="selectDonationAmount(100)" class="donation-amount bg-white border-2 border-gray-300 p-4 rounded-lg text-center hover:border-blue-500 transition-all">
+                                    <div class="text-2xl font-bold text-blue-600">$100</div>
+                                    <div class="text-sm text-gray-600">Skills training for 1 widow</div>
+                                </button>
+                                <button onclick="selectDonationAmount(250)" class="donation-amount bg-white border-2 border-gray-300 p-4 rounded-lg text-center hover:border-blue-500 transition-all">
+                                    <div class="text-2xl font-bold text-blue-600">$250</div>
+                                    <div class="text-sm text-gray-600">School fees for 1 semester</div>
+                                </button>
+                            </div>
+
+                            <!-- Custom Amount -->
+                            <div class="mb-6">
+                                <label for="custom-amount" class="block text-sm font-medium text-gray-700 mb-2">Or enter a custom amount</label>
+                                <div class="relative">
+                                    <span class="absolute left-3 top-3 text-gray-500">$</span>
+                                    <input type="number" id="custom-amount" min="1" placeholder="0" class="w-full pl-8 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500" onchange="selectCustomAmount(this.value)">
+                                </div>
+                            </div>
+
+                            <!-- Donation Type -->
+                            <div class="mb-6">
+                                <label class="block text-sm font-medium text-gray-700 mb-3">Donation Type</label>
+                                <div class="space-y-2">
+                                    <label class="flex items-center">
+                                        <input type="radio" name="donation-type" value="one-time" checked class="mr-3">
+                                        <span>One-time donation</span>
+                                    </label>
+                                    <label class="flex items-center">
+                                        <input type="radio" name="donation-type" value="monthly" class="mr-3">
+                                        <span>Monthly recurring donation</span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <!-- Donor Information -->
+                            <form onsubmit="processDonation(event)" class="space-y-4">
+                                <div>
+                                    <label for="donor-name" class="block text-sm font-medium text-gray-700 mb-2">Full Name</label>
+                                    <input type="text" id="donor-name" name="name" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                                </div>
+                                <div>
+                                    <label for="donor-email" class="block text-sm font-medium text-gray-700 mb-2">Email Address</label>
+                                    <input type="email" id="donor-email" name="email" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                                </div>
+                                <div>
+                                    <label class="flex items-center">
+                                        <input type="checkbox" name="anonymous" class="mr-3">
+                                        <span class="text-sm text-gray-700">Make this donation anonymous</span>
+                                    </label>
+                                </div>
+                                <button type="submit" class="w-full bg-orange-500 text-white py-4 rounded-lg hover:bg-orange-600 transition-colors font-semibold text-lg">Proceed to Payment</button>
+                            </form>
+                        </div>
+
+                        <!-- Impact & Information -->
+                        <div class="space-y-8">
+                            <!-- How Your Money Helps -->
+                            <div class="bg-blue-50 p-6 rounded-lg">
+                                <h3 class="text-xl font-bold mb-4 text-blue-800">How Your Money Helps</h3>
+                                <div class="space-y-4">
+                                    <div class="flex items-start">
+                                        <div class="text-2xl mr-3">📚</div>
+                                        <div>
+                                            <h4 class="font-semibold text-blue-700">$25 - Education Support</h4>
+                                            <p class="text-sm text-blue-600">Provides school supplies, books, and materials for one child for a month</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-start">
+                                        <div class="text-2xl mr-3">🍽️</div>
+                                        <div>
+                                            <h4 class="font-semibold text-blue-700">$50 - Nutrition Package</h4>
+                                            <p class="text-sm text-blue-600">Feeds a family of 4 for one month with nutritious meals</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-start">
+                                        <div class="text-2xl mr-3">💪</div>
+                                        <div>
+                                            <h4 class="font-semibold text-blue-700">$100 - Skills Training</h4>
+                                            <p class="text-sm text-blue-600">Provides vocational training for one widow to start a business</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-start">
+                                        <div class="text-2xl mr-3">🎓</div>
+                                        <div>
+                                            <h4 class="font-semibold text-blue-700">$250 - School Fees</h4>
+                                            <p class="text-sm text-blue-600">Covers one semester of school fees for a child</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Bank Transfer Information -->
+                            <div class="bg-green-50 p-6 rounded-lg">
+                                <h3 class="text-xl font-bold mb-4 text-green-800">Alternative Payment Methods</h3>
+                                <div class="space-y-4">
+                                    <div>
+                                        <h4 class="font-semibold text-green-700 mb-2">Bank Transfer</h4>
+                                        <div class="text-sm text-green-600 space-y-1">
+                                            <p><strong>Bank:</strong> Community Trust Bank</p>
+                                            <p><strong>Account Name:</strong> Hope Foundation</p>
+                                            <p><strong>Account Number:</strong> 1234567890</p>
+                                            <p><strong>Routing Number:</strong> 987654321</p>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-semibold text-green-700 mb-2">Mobile Money</h4>
+                                        <div class="text-sm text-green-600 space-y-1">
+                                            <p><strong>M-Pesa:</strong> +254 700 123 456</p>
+                                            <p><strong>Airtel Money:</strong> +254 700 123 457</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <p class="text-xs text-green-600 mt-4">Please email us at donations@hopefoundation.org with your transfer details for proper acknowledgment.</p>
+                            </div>
+
+                            <!-- Transparency -->
+                            <div class="bg-gray-100 p-6 rounded-lg">
+                                <h3 class="text-xl font-bold mb-4 text-gray-800">Our Commitment to Transparency</h3>
+                                <div class="space-y-3">
+                                    <div class="flex items-center">
+                                        <div class="w-12 h-12 bg-blue-500 rounded-full flex items-center justify-center text-white font-bold mr-4">85%</div>
+                                        <div>
+                                            <h4 class="font-semibold text-gray-700">Program Services</h4>
+                                            <p class="text-sm text-gray-600">Direct support to widows and orphans</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-center">
+                                        <div class="w-12 h-12 bg-green-500 rounded-full flex items-center justify-center text-white font-bold mr-4">10%</div>
+                                        <div>
+                                            <h4 class="font-semibold text-gray-700">Administration</h4>
+                                            <p class="text-sm text-gray-600">Operations and management</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-center">
+                                        <div class="w-12 h-12 bg-orange-500 rounded-full flex items-center justify-center text-white font-bold mr-4">5%</div>
+                                        <div>
+                                            <h4 class="font-semibold text-gray-700">Fundraising</h4>
+                                            <p class="text-sm text-gray-600">Raising awareness and funds</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <p class="text-sm text-gray-600 mt-4">We publish detailed annual reports and financial statements. All donations are tax-deductible.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Stories Section -->
+        <section id="stories-section" class="section section-hidden">
+            <div class="py-16 bg-gray-50">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <h2 class="text-4xl font-bold text-center mb-12 text-gray-900">Stories of Hope & Impact</h2>
+                    
+                    <!-- Featured Story -->
+                    <div class="bg-white p-8 rounded-lg shadow-md mb-12">
+                        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+                            <div>
+                                <div class="text-sm text-blue-600 font-medium mb-2">FEATURED STORY</div>
+                                <h3 class="text-2xl font-bold mb-4 text-gray-900">From Despair to Dreams: Mary's Journey</h3>
+                                <p class="text-lg text-gray-700 mb-4">When Mary lost her husband in 2022, she was left with four children and no source of income. Today, she runs a successful tailoring business and all her children are in school.</p>
+                                <p class="text-gray-600 mb-6">"I never thought I could smile again after losing my husband. But Hope Foundation didn't just give me skills – they gave me back my confidence and hope for the future. Now I employ two other widows in my shop."</p>
+                                <div class="flex items-center">
+                                    <div class="w-12 h-12 bg-gradient-to-br from-pink-400 to-purple-500 rounded-full flex items-center justify-center text-white text-xl mr-4">👩</div>
+                                    <div>
+                                        <div class="font-semibold text-gray-800">Mary Wanjiku</div>
+                                        <div class="text-sm text-gray-600">Widow, Entrepreneur, Mother of 4</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="bg-gradient-to-br from-blue-100 to-purple-100 p-8 rounded-lg">
+                                <h4 class="text-lg font-semibold mb-4 text-gray-800">Mary's Progress</h4>
+                                <div class="space-y-4">
+                                    <div>
+                                        <div class="flex justify-between mb-2">
+                                            <span class="text-sm text-gray-700">Skills Training Completed</span>
+                                            <span class="text-sm font-medium text-green-600">✓ 100%</span>
+                                        </div>
+                                        <div class="w-full bg-gray-200 rounded-full h-2">
+                                            <div class="bg-green-500 h-2 rounded-full" style="width: 100%"></div>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <div class="flex justify-between mb-2">
+                                            <span class="text-sm text-gray-700">Business Established</span>
+                                            <span class="text-sm font-medium text-blue-600">✓ Running</span>
+                                        </div>
+                                        <div class="w-full bg-gray-200 rounded-full h-2">
+                                            <div class="bg-blue-500 h-2 rounded-full" style="width: 100%"></div>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <div class="flex justify-between mb-2">
+                                            <span class="text-sm text-gray-700">Children in School</span>
+                                            <span class="text-sm font-medium text-purple-600">4/4</span>
+                                        </div>
+                                        <div class="w-full bg-gray-200 rounded-full h-2">
+                                            <div class="bg-purple-500 h-2 rounded-full" style="width: 100%"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Latest News & Updates -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
+                        <article class="bg-white p-6 rounded-lg shadow-md">
+                            <div class="text-sm text-blue-600 font-medium mb-2">NEWS UPDATE</div>
+                            <h3 class="text-xl font-semibold mb-3 text-gray-900">50 New Children Join Our Education Program</h3>
+                            <p class="text-gray-600 mb-4">This month, we welcomed 50 more orphaned children into our education support program, bringing our total to 850 children receiving educational assistance.</p>
+                            <div class="text-sm text-gray-500">December 15, 2023</div>
+                        </article>
+
+                        <article class="bg-white p-6 rounded-lg shadow-md">
+                            <div class="text-sm text-green-600 font-medium mb-2">SUCCESS STORY</div>
+                            <h3 class="text-xl font-semibold mb-3 text-gray-900">Widow's Cooperative Reaches 100 Members</h3>
+                            <p class="text-gray-600 mb-4">The women's cooperative we helped establish has grown to 100 members, collectively generating over $5,000 monthly in income for their families.</p>
+                            <div class="text-sm text-gray-500">December 10, 2023</div>
+                        </article>
+
+                        <article class="bg-white p-6 rounded-lg shadow-md">
+                            <div class="text-sm text-purple-600 font-medium mb-2">EVENT ANNOUNCEMENT</div>
+                            <h3 class="text-xl font-semibold mb-3 text-gray-900">Annual Fundraising Gala 2024</h3>
+                            <p class="text-gray-600 mb-4">Join us on March 15, 2024, for our annual fundraising gala. This year's theme is "Building Bridges of Hope" with special performances by beneficiaries.</p>
+                            <div class="text-sm text-gray-500">December 5, 2023</div>
+                        </article>
+                    </div>
+
+                    <!-- More Success Stories -->
+                    <div class="bg-white p-8 rounded-lg shadow-md">
+                        <h3 class="text-2xl font-bold mb-8 text-center text-gray-900">More Stories of Transformation</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                            <div class="border-l-4 border-blue-500 pl-6">
+                                <h4 class="text-lg font-semibold mb-3 text-gray-800">John's Academic Excellence</h4>
+                                <p class="text-gray-600 mb-3">"I was about to drop out of school when my mother couldn't afford the fees. Hope Foundation's scholarship program not only kept me in school but motivated me to excel. I graduated as the top student in my class and received a university scholarship."</p>
+                                <div class="text-sm text-blue-600 font-medium">- John Kamau, University Student</div>
+                            </div>
+
+                            <div class="border-l-4 border-green-500 pl-6">
+                                <h4 class="text-lg font-semibold mb-3 text-gray-800">Grace's Community Leadership</h4>
+                                <p class="text-gray-600 mb-3">"After completing the counseling program, I realized I wanted to help other widows like me. I now lead a support group of 25 widows in my community, and we've started a small savings group that has helped 15 women start businesses."</p>
+                                <div class="text-sm text-green-600 font-medium">- Grace Muthoni, Community Leader</div>
+                            </div>
+
+                            <div class="border-l-4 border-purple-500 pl-6">
+                                <h4 class="text-lg font-semibold mb-3 text-gray-800">Peter's Medical Journey</h4>
+                                <p class="text-gray-600 mb-3">"When I was diagnosed with a chronic condition, my family couldn't afford treatment. Hope Foundation's health program covered my medical expenses and connected me with ongoing care. I'm healthy now and back in school."</p>
+                                <div class="text-sm text-purple-600 font-medium">- Peter Omondi, High School Student</div>
+                            </div>
+
+                            <div class="border-l-4 border-orange-500 pl-6">
+                                <h4 class="text-lg font-semibold mb-3 text-gray-800">Ruth's Entrepreneurial Success</h4>
+                                <p class="text-gray-600 mb-3">"The business training and small loan I received helped me start a vegetable selling business. Within six months, I was able to expand and now supply vegetables to three local schools. My children are proud of what their mother has achieved."</p>
+                                <div class="text-sm text-orange-600 font-medium">- Ruth Nyambura, Entrepreneur</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Impact Statistics -->
+                    <div class="mt-12 bg-gradient-to-r from-blue-500 to-purple-600 text-white p-8 rounded-lg">
+                        <h3 class="text-2xl font-bold mb-8 text-center">Our Collective Impact</h3>
+                        <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                            <div class="text-center">
+                                <div class="text-3xl font-bold mb-2">1,200+</div>
+                                <div class="text-sm">Families Transformed</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-3xl font-bold mb-2">850+</div>
+                                <div class="text-sm">Children Educated</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-3xl font-bold mb-2">400+</div>
+                                <div class="text-sm">Widows Empowered</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-3xl font-bold mb-2">92%</div>
+                                <div class="text-sm">Success Rate</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact-section" class="section section-hidden">
+            <div class="py-16 bg-white">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <h2 class="text-4xl font-bold text-center mb-12 text-gray-900">Contact Us</h2>
+                    
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                        <!-- Contact Form -->
+                        <div class="bg-gray-50 p-8 rounded-lg">
+                            <h3 class="text-2xl font-bold mb-6 text-gray-900">Send Us a Message</h3>
+                            <form onsubmit="submitContactForm(event)" class="space-y-6">
+                                <div>
+                                    <label for="contact-name" class="block text-sm font-medium text-gray-700 mb-2">Full Name</label>
+                                    <input type="text" id="contact-name" name="name" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                                </div>
+                                <div>
+                                    <label for="contact-email" class="block text-sm font-medium text-gray-700 mb-2">Email Address</label>
+                                    <input type="email" id="contact-email" name="email" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                                </div>
+                                <div>
+                                    <label for="contact-phone" class="block text-sm font-medium text-gray-700 mb-2">Phone Number</label>
+                                    <input type="tel" id="contact-phone" name="phone" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                                </div>
+                                <div>
+                                    <label for="contact-subject" class="block text-sm font-medium text-gray-700 mb-2">Subject</label>
+                                    <select id="contact-subject" name="subject" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                                        <option value="">Select a subject</option>
+                                        <option value="general">General Inquiry</option>
+                                        <option value="volunteer">Volunteer Opportunities</option>
+                                        <option value="donation">Donation Questions</option>
+                                        <option value="partnership">Partnership Inquiry</option>
+                                        <option value="media">Media & Press</option>
+                                        <option value="support">Request for Support</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label for="contact-message" class="block text-sm font-medium text-gray-700 mb-2">Message</label>
+                                    <textarea id="contact-message" name="message" rows="5" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500" placeholder="Please tell us how we can help you..."></textarea>
+                                </div>
+                                <button type="submit" class="w-full bg-blue-600 text-white py-3 rounded-lg hover:bg-blue-700 transition-colors font-semibold">Send Message</button>
+                            </form>
+                        </div>
+
+                        <!-- Contact Information -->
+                        <div class="space-y-8">
+                            <!-- Office Information -->
+                            <div>
+                                <h3 class="text-2xl font-bold mb-6 text-gray-900">Get in Touch</h3>
+                                <div class="space-y-6">
+                                    <div class="flex items-start">
+                                        <div class="text-2xl mr-4">📍</div>
+                                        <div>
+                                            <h4 class="font-semibold text-lg mb-2">Office Address</h4>
+                                            <p class="text-gray-600">
+                                                Hope Foundation<br>
+                                                123 Community Street<br>
+                                                Nairobi, Kenya 00100
+                                            </p>
+                                        </div>
+                                    </div>
+
+                                    <div class="flex items-start">
+                                        <div class="text-2xl mr-4">📞</div>
+                                        <div>
+                                            <h4 class="font-semibold text-lg mb-2">Phone Numbers</h4>
+                                            <p class="text-gray-600">
+                                                Main Office: <a href="tel:+254700123456" class="text-blue-600 hover:text-blue-800">+254 700 123 456</a><br>
+                                                Emergency Line: <a href="tel:+254700123457" class="text-blue-600 hover:text-blue-800">+254 700 123 457</a>
+                                            </p>
+                                        </div>
+                                    </div>
+
+                                    <div class="flex items-start">
+                                        <div class="text-2xl mr-4">✉️</div>
+                                        <div>
+                                            <h4 class="font-semibold text-lg mb-2">Email Addresses</h4>
+                                            <p class="text-gray-600">
+                                                General: <a href="mailto:info@hopefoundation.org" class="text-blue-600 hover:text-blue-800">info@hopefoundation.org</a><br>
+                                                Donations: <a href="mailto:donations@hopefoundation.org" class="text-blue-600 hover:text-blue-800">donations@hopefoundation.org</a><br>
+                                                Volunteers: <a href="mailto:volunteers@hopefoundation.org" class="text-blue-600 hover:text-blue-800">volunteers@hopefoundation.org</a>
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Office Hours -->
+                            <div class="bg-blue-50 p-6 rounded-lg">
+                                <h4 class="font-semibold text-lg mb-4 text-blue-800">Office Hours</h4>
+                                <div class="space-y-2 text-blue-700">
+                                    <div class="flex justify-between">
+                                        <span>Monday - Friday:</span>
+                                        <span>8:00 AM - 5:00 PM</span>
+                                    </div>
+                                    <div class="flex justify-between">
+                                        <span>Saturday:</span>
+                                        <span>9:00 AM - 1:00 PM</span>
+                                    </div>
+                                    <div class="flex justify-between">
+                                        <span>Sunday:</span>
+                                        <span>Closed</span>
+                                    </div>
+                                </div>
+                                <p class="text-sm text-blue-600 mt-3">Emergency support available 24/7</p>
+                            </div>
+
+                            <!-- Social Media -->
+                            <div>
+                                <h4 class="font-semibold text-lg mb-4 text-gray-800">Follow Us</h4>
+                                <div class="flex space-x-4">
+                                    <a href="#" target="_blank" rel="noopener noreferrer" class="bg-blue-600 text-white p-3 rounded-full hover:bg-blue-700 transition-colors">
+                                        <span class="sr-only">Facebook</span>
+                                        📘
+                                    </a>
+                                    <a href="#" target="_blank" rel="noopener noreferrer" class="bg-blue-400 text-white p-3 rounded-full hover:bg-blue-500 transition-colors">
+                                        <span class="sr-only">Twitter</span>
+                                        🐦
+                                    </a>
+                                    <a href="#" target="_blank" rel="noopener noreferrer" class="bg-pink-600 text-white p-3 rounded-full hover:bg-pink-700 transition-colors">
+                                        <span class="sr-only">Instagram</span>
+                                        📷
+                                    </a>
+                                    <a href="#" target="_blank" rel="noopener noreferrer" class="bg-red-600 text-white p-3 rounded-full hover:bg-red-700 transition-colors">
+                                        <span class="sr-only">YouTube</span>
+                                        📺
+                                    </a>
+                                </div>
+                            </div>
+
+                            <!-- Map Placeholder -->
+                            <div class="bg-gray-100 p-8 rounded-lg text-center">
+                                <div class="text-4xl mb-4">🗺️</div>
+                                <h4 class="text-lg font-semibold mb-2 text-gray-800">Find Us</h4>
+                                <p class="text-gray-600 mb-4">Located in the heart of Nairobi, easily accessible by public transport</p>
+                                <button onclick="showDirections()" class="bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700 transition-colors">Get Directions</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <!-- Organization Info -->
+                <div>
+                    <div class="flex items-center mb-4">
+                        <div class="text-2xl mr-2">🤲</div>
+                        <h4 class="text-lg font-semibold">Hope Foundation</h4>
+                    </div>
+                    <p class="text-gray-300 mb-4">Empowering widows, supporting orphans, and building hope in communities across Kenya.</p>
+                    <p class="text-sm text-gray-400">Registered NGO #12345<br>Tax-exempt status approved</p>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Quick Links</h4>
+                    <ul class="space-y-2">
+                        <li><button onclick="showSection('about')" class="text-gray-300 hover:text-white transition-colors">About Us</button></li>
+                        <li><button onclick="showSection('programs')" class="text-gray-300 hover:text-white transition-colors">Our Programs</button></li>
+                        <li><button onclick="showSection('get-involved')" class="text-gray-300 hover:text-white transition-colors">Get Involved</button></li>
+                        <li><button onclick="showSection('stories')" class="text-gray-300 hover:text-white transition-colors">Success Stories</button></li>
+                    </ul>
+                </div>
+
+                <!-- Support -->
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Support</h4>
+                    <ul class="space-y-2">
+                        <li><button onclick="showSection('donate')" class="text-gray-300 hover:text-white transition-colors">Make a Donation</button></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white transition-colors">Sponsor a Child</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white transition-colors">Corporate Partnerships</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white transition-colors">Annual Reports</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact -->
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Contact Info</h4>
+                    <div class="space-y-2 text-gray-300">
+                        <p>📞 +254 700 123 456</p>
+                        <p>✉️ info@hopefoundation.org</p>
+                        <p>📍 123 Community Street<br>Nairobi, Kenya 00100</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="border-t border-gray-700 mt-8 pt-8 flex flex-col md:flex-row justify-between items-center">
+                <div class="text-gray-300 mb-4 md:mb-0">
+                    <p>&copy; 2024 Hope Foundation. All rights reserved.</p>
+                    <p class="text-sm">Building hope, transforming lives, creating futures.</p>
+                </div>
+                
+                <div class="flex space-x-6 text-sm">
+                    <a href="#" class="text-gray-300 hover:text-white transition-colors">Privacy Policy</a>
+                    <a href="#" class="text-gray-300 hover:text-white transition-colors">Terms of Service</a>
+                    <a href="#" class="text-gray-300 hover:text-white transition-colors">Financial Reports</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Global variables
+        let currentSection = 'home';
+        let selectedDonationAmount = null;
+
+        // Navigation functions
+        function showSection(sectionName) {
+            // Hide all sections
+            const sections = document.querySelectorAll('.section');
+            sections.forEach(section => {
+                section.classList.add('section-hidden');
+            });
+            
+            // Show selected section
+            const targetSection = document.getElementById(sectionName + '-section');
+            if (targetSection) {
+                targetSection.classList.remove('section-hidden');
+                targetSection.classList.add('fade-in');
+                currentSection = sectionName;
+                
+                // Update page title
+                updatePageTitle(sectionName);
+                
+                // Close mobile menu if open
+                const mobileMenu = document.getElementById('mobile-menu');
+                if (mobileMenu && !mobileMenu.classList.contains('section-hidden')) {
+                    toggleMobileMenu();
+                }
+                
+                // Scroll to top
+                window.scrollTo(0, 0);
+            }
+        }
+
+        function updatePageTitle(sectionName) {
+            const titles = {
+                'home': 'Hope Foundation - Empowering Widows. Supporting Orphans. Building Hope.',
+                'about': 'About Us - Hope Foundation',
+                'programs': 'Our Programs - Hope Foundation',
+                'get-involved': 'Get Involved - Hope Foundation',
+                'donate': 'Make a Donation - Hope Foundation',
+                'stories': 'Stories of Hope - Hope Foundation',
+                'contact': 'Contact Us - Hope Foundation'
+            };
+            document.title = titles[sectionName] || 'Hope Foundation';
+        }
+
+        function toggleMobileMenu() {
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenu.classList.toggle('section-hidden');
+        }
+
+        // Donation functions
+        function selectDonationAmount(amount) {
+            selectedDonationAmount = amount;
+            
+            // Update button styles
+            const buttons = document.querySelectorAll('.donation-amount');
+            buttons.forEach(btn => {
+                btn.classList.remove('selected');
+            });
+            
+            event.target.classList.add('selected');
+            
+            // Clear custom amount if preset selected
+            if (typeof amount === 'number') {
+                document.getElementById('custom-amount').value = '';
+            }
+        }
+
+        function selectCustomAmount(amount) {
+            if (amount && amount > 0) {
+                selectedDonationAmount = parseFloat(amount);
+                
+                // Clear preset button selections
+                const buttons = document.querySelectorAll('.donation-amount');
+                buttons.forEach(btn => {
+                    btn.classList.remove('selected');
+                });
+            }
+        }
+
+        function processDonation(event) {
+            event.preventDefault();
+            
+            if (!selectedDonationAmount || selectedDonationAmount <= 0) {
+                showNotification('Please select or enter a donation amount.', 'error');
+                return;
+            }
+            
+            const formData = new FormData(event.target);
+            const donationType = document.querySelector('input[name="donation-type"]:checked').value;
+            
+            // This is a demo - in a real application, this would integrate with a payment processor
+            showNotification(`This is a demo. In a real application, you would be redirected to secure payment processing for your $${selectedDonationAmount} ${donationType} donation. Thank you for your generous support!`, 'info');
+        }
+
+        // Form submission functions
+        function submitContactForm(event) {
+            event.preventDefault();
+            
+            const formData = new FormData(event.target);
+            const data = Object.fromEntries(formData);
+            
+            showNotification('Thank you for your message! We will get back to you within 24 hours.', 'success');
+            event.target.reset();
+        }
+
+        function submitVolunteerForm(event) {
+            event.preventDefault();
+            
+            const formData = new FormData(event.target);
+            const data = Object.fromEntries(formData);
+            
+            showNotification('Thank you for your interest in volunteering! We will contact you soon with next steps and training information.', 'success');
+            event.target.reset();
+        }
+
+        // Other functions
+        function showSponsorshipForm() {
+            showNotification('Sponsorship program details would be displayed here. Please contact us directly to start sponsoring a child or family.', 'info');
+        }
+
+        function showPartnershipForm() {
+            showNotification('Partnership inquiry form would open here. Please use the contact form to get in touch about partnership opportunities.', 'info');
+        }
+
+        function showEventDetails() {
+            showNotification('Detailed event information and registration would be available here. Please contact us for more information about upcoming events.', 'info');
+        }
+
+        function showDirections() {
+            showNotification('Interactive map with directions would open here. Our office is located at 123 Community Street, Nairobi, Kenya.', 'info');
+        }
+
+        // Utility functions
+        function showNotification(message, type = 'info') {
+            const notification = document.createElement('div');
+            notification.className = `fixed top-4 right-4 z-50 p-4 rounded-lg shadow-lg max-w-sm ${getNotificationClasses(type)}`;
+            notification.innerHTML = `
+                <div class="flex items-start">
+                    <div class="flex-1">
+                        <p class="text-sm font-medium">${message}</p>
+                    </div>
+                    <button onclick="this.parentElement.parentElement.remove()" class="ml-4 text-lg leading-none">&times;</button>
+                </div>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            // Auto-remove after 5 seconds
+            setTimeout(() => {
+                if (notification.parentElement) {
+                    notification.remove();
+                }
+            }, 5000);
+        }
+
+        function getNotificationClasses(type) {
+            const classes = {
+                'success': 'bg-green-100 border border-green-400 text-green-700',
+                'error': 'bg-red-100 border border-red-400 text-red-700',
+                'info': 'bg-blue-100 border border-blue-400 text-blue-700',
+                'warning': 'bg-yellow-100 border border-yellow-400 text-yellow-700'
+            };
+            return classes[type] || classes.info;
+        }
+
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', function() {
+            // Set initial page state
+            showSection('home');
+            
+            // Add smooth scrolling for better UX
+            document.documentElement.style.scrollBehavior = 'smooth';
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'991f5412e3d073b4',t:'MTc2MTAzNDc1MC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
